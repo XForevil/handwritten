@@ -1,0 +1,54 @@
+{
+  "example_only": true,
+  "selected_profile": null,
+  "notes": "Non-secret capability record, not an executable API configuration. Configure and verify one existing route before invoking it; null means unknown.",
+  "profiles": [
+    {
+      "id": "native-tool",
+      "route": "automatic",
+      "invocation_kind": "native-tool",
+      "tool_name": null,
+      "model": null,
+      "verified": false,
+      "capabilities": {
+        "reference_guided_generation": null,
+        "max_reference_images": null,
+        "supported_output_sizes": null,
+        "transparent_png": null,
+        "white_background_output": null,
+        "retrievable_original_files": null
+      }
+    },
+    {
+      "id": "user-configured-provider",
+      "route": "automatic",
+      "invocation_kind": "existing-tool-http-client-or-user-configured-adapter",
+      "tool_name_or_adapter_path": null,
+      "http_client_tool": null,
+      "provider_documentation_location": null,
+      "input_contract_location": null,
+      "output_contract_location": null,
+      "endpoint_environment_variable": "HOMEWORK_IMAGE_ENDPOINT",
+      "model_environment_variable": "HOMEWORK_IMAGE_MODEL",
+      "credential_environment_variable": "HOMEWORK_IMAGE_API_KEY",
+      "verified": false,
+      "capabilities": {
+        "reference_guided_generation": null,
+        "max_reference_images": null,
+        "supported_output_sizes": null,
+        "transparent_png": null,
+        "white_background_output": null,
+        "retrievable_original_files": null
+      },
+      "notes": "These environment-variable names are suggestions. An adapter must implement the provider's actual documented protocol; page_tools.py never reads these variables or calls a provider."
+    },
+    {
+      "id": "manual-return",
+      "route": "manual",
+      "selected_by_user_or_fallback_reason": null,
+      "service_chosen_by_user": null,
+      "pending_block_ids": [],
+      "notes": "Supply exact prompts, attachments/order, output requirements and return IDs; keep the job pending until files are returned and checked."
+    }
+  ]
+}
