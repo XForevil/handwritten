@@ -1,6 +1,7 @@
 ---
 name: handwritten
 description: Solve and verify written homework, generate answers matching supplied handwriting references, and place reviewed ink onto the original worksheet pages. Use for creating completed worksheet images across subjects, with automatic image generation or a manual generation handoff.
+disable-model-invocation: true
 ---
 
 # Handwritten
