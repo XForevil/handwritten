@@ -41,6 +41,8 @@ parts are blocked. Wait on the dependent solution, generation or placement work.
 Use a small structured file or equivalent persistent task record containing:
 
 - Page and reference IDs, file locations, source identity/version and scope.
+- Observed handwriting traits and the ordered references (IDs and crop locations)
+  used for each answer type. Record user-requested changes separately.
 - Verified answer transcript by question and block ID; unresolved ambiguities.
 - Reviewed target regions, protection decisions and placement config location.
 - Generation route, model/tool/adapter identity and required capabilities.
@@ -67,8 +69,10 @@ batching the remaining pages. Silence or a request to continue intake is not app
 Search the current conversation and job record for approval first. Reuse approval
 that covers the same source version, writing style, answer presentation and layout.
 Routine replacements that restore the approved result do not need repeated approval.
-If the user requests a material style/layout change, prepare the relevant revised
-sample and confirm that change. Do not restart unrelated approvals.
+If the user likes the layout but says the writing feels too uniform, keep the
+placement and answer depth. Revisit the originals, identify a visible mismatch
+and revise the relevant crops or prompt. For a material style or layout change,
+show the revised sample and confirm only that change.
 
 If the original page cannot hold a legible complete answer, explain the actual
 constraint and propose a concrete alternative such as an authorized continuation

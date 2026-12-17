@@ -69,7 +69,7 @@ chemical structures convey meaning and need substantive checking.
 Keep a verified answer transcript indexed by page and block ID. The generator
 renders that transcript; it does not become the authority for solving the task.
 
-### 3. Select a usable generation route
+### 3. Choose a generation route and tailor the handwriting prompt
 
 Prefer available native image tools or a user-configured provider that can accept
 the required references and return retrievable images. Check capabilities and
@@ -86,11 +86,18 @@ If automatic generation is unavailable, fails without a reliable automatic
 alternative, or the user chooses manual generation, provide the complete manual
 handoff and resume from returned images. Explain the capability gap precisely.
 
+Before generating ink or handing off a prompt, inspect the writer's samples and
+turn recurring features into specific prompt instructions for each type of answer.
+Use [generation.md](references/generation.md) to select crops and describe the
+writer's natural variation. Keep the verified text and layout constraints separate
+from the handwriting cues.
+
 ### 4. Produce and approve a representative sample
 
 Choose a page representing the actual handwriting, density, symbols and layout.
-Generate its answer blocks, compose them onto the original, and review content,
-placement and visual quality. Show a complete page plus readable detail crops.
+Generate its answer blocks and compose them onto the original. Compare the
+writing at its placed size with the original references, then check content
+and placement. Show a complete page plus readable detail crops.
 Identify any provisional or failed check instead of calling it a final sample.
 
 Obtain explicit approval of the sample before batch production. Reuse recorded

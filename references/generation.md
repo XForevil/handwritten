@@ -46,6 +46,52 @@ available route, or hand off manually. Reassess clarity after combining referenc
 Avoid including the original worksheet when an isolated ink block does not need it;
 if included as context, state that it must not be recreated in the output.
 
+## Tailor the prompt to the writer
+
+For both automatic and manual generation, start with the user's own writing.
+Keep explicit style requests distinct from what the samples show.
+
+1. **Choose examples for the answer.** For prose, use a readable crop of
+   consecutive lines so joins, word spacing and line rhythm remain visible.
+   For short answers, look for the actual letters or numerals. For formulas,
+   include examples of how the writer places indices and draws fractions.
+   Keep useful neighboring strokes. Exclude unrelated print, names and IDs.
+2. **Find recurring features.** Compare repeated forms within and across samples.
+   Describe what stays recognizable and what varies, such as where strokes join
+   or taper, which letters extend below the line, and how spacing changes in a
+   dense passage. Check the orientation before interpreting slant. Ignore camera
+   skew, blur and isolated slips. If headings and working notes differ, use the
+   style relevant to the requested block.
+3. **Give each image a role.** Prefer separate, legible crops when supported.
+   Identify the primary example and refer to other crops by attachment order.
+   If one image suffices, use it alone. When a character or symbol appears in
+   both the sample and the answer, describe how the writer forms it. For
+   instance, “in image 2 the 7 starts with a short bar and its diagonal extends
+   below the other digits” tells the renderer which details to preserve.
+   After approval, an accepted ink block can help keep later pages consistent.
+   Keep the original handwriting as the point of comparison to catch drift.
+4. **Describe how to continue the writing.** Ask for the verified text as if
+   the writer continued the primary example. Resist tidying up the observed
+   variation in size, slant and spacing. Avoid forcing identical heights
+   or fixed spacing where the samples vary. If the writing is upright, even and
+   unjoined, preserve that. Avoid random wobble, invented joins and mistakes.
+   Keep the answer area, required line breaks and meaningful notation intact.
+
+### Example style instructions
+
+Use only cues supported by the current samples or requested by the user.
+Keep them outside the text to be rendered. These examples describe different
+writers.
+
+> Continue the working notes in image 1. In 得 the last vertical stroke extends
+> well below the rest of the character. Keep the quick joins within characters
+> and the uneven gaps between them. Follow image 2 for the short, slightly
+> rising fraction bars. Keep indices distinct.
+
+> Follow the upright, separate letters in image 1. Keep the small round dot on
+> each i and the open top of the 4. Repeated letters stay close in height.
+> Leave a clear gap between words, as in the last line.
+
 ## Render verified answer blocks
 
 Use the already checked transcript. Give each block a stable ID linked to its page
@@ -63,10 +109,13 @@ generated lines or blocks; do not silently substitute printed fonts or mix
 unrelated glyph styles when generation fails. A local character repair may reuse
 accepted handwritten strokes after checking neighboring letters, accents and indices.
 
-Keep the raw returned donor. Inspect it before composition: read all content, check
-references, ensure there are margins around every stroke, and reject clipped or
-unreadable text. A donor's existence is not evidence of correctness. Composition
-and independent pixel auditing remain separate work; use the placement reference.
+Keep the raw returned donor. Read all content, check the margins around strokes
+and reject clipped or unreadable text. Compare recurring forms and their spacing
+with the chosen crops, then check again at the final writing size. If the text is
+correct but looks generic, identify the specific discrepancy before a local retry.
+For example, if separate letters have become joined, supply a clearer word crop
+and specify where the pen lifts. Composition and pixel auditing remain separate
+checks. Follow the placement reference.
 
 Read the returned file's actual dimensions; a requested canvas size is not proof
 of the returned size. An ink-only donor may have a different size or aspect ratio
@@ -94,9 +143,12 @@ Adapt this complete prompt, replacing every bracketed value before delivery:
 > 2. [NEXT_REFERENCE_FILENAME/ID]: handwriting reference, [features to match].
 > [List every attachment actually supplied; include worksheet/context only if needed
 > and identify it explicitly as context, never the requested output.]
-> Match the supplied handwriting's character forms, slant, stroke weight and spacing
-> while keeping the answer fully legible. Render exactly the following verified
-> answer in [LANGUAGE], keeping the indicated line breaks and all meaningful symbols:
+> Continue the handwriting in [PRIMARY REFERENCE] using only the answer below.
+> [Point to a letter, character or symbol in a named attachment and describe
+> its distinctive shape or stroke. Use a form from the answer when available.
+> Describe the observed variation and any requested changes.]
+> Keep the answer legible. Render exactly the following verified answer in
+> [LANGUAGE], keeping the indicated line breaks and all meaningful symbols:
 > [COMPLETE VERIFIED TRANSCRIPT; explicit figure instructions/labels if required].
 > Do not solve, paraphrase, omit, add or correct this text. Preserve units,
 > punctuation, superscripts, subscripts and the stated figure relationships.
